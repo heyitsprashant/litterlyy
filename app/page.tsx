@@ -75,7 +75,7 @@ export default function HomePage() {
       formData.append("image", selectedFile)
 
       // Call the real FastAPI backend
-      const response = await fetch("http://127.0.0.1:8000/predict", {
+      const response = await fetch("https://5c7125da1743.ngrok-free.app/predict", {
         method: "POST",
         body: formData,
       })

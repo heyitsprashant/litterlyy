@@ -15,3 +15,5 @@ git push -u origin main
 Write-Host ""
 Write-Host "✅ Done! Check your repository at: https://github.com/heyitsprashant/litterly" -ForegroundColor Green
 Read-Host "Press Enter to continue..."
+
+

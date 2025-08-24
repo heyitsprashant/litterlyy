@@ -1,249 +1,180 @@
-# 🚀 Litterly - AI-Powered Waste Classification
+<div align="center">
 
-> **Revolutionizing waste management with cutting-edge AI technology for accurate waste classification and environmental impact.**
+# ♻️ Litterly – AI-Powered Waste Classification
 
-[![Next.js](https://img.shields.io/badge/Next.js-14.2.32-black)](https://nextjs.org/)
-[![Python](https://img.shields.io/badge/Python-3.8+-blue)](https://python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green)](https://fastapi.tiangolo.com/)
-[![YOLOv8](https://img.shields.io/badge/YOLOv8-Segmentation-red)](https://github.com/ultralytics/ultralytics)
+AI segmentation + smart text inference for instant, accurate waste sorting.
 
-## 🌍 The Problem
+[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-009688)](https://fastapi.tiangolo.com/) [![YOLOv8](https://img.shields.io/badge/YOLOv8-Segmentation-red)](https://github.com/ultralytics/ultralytics) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Today, **91% of plastic waste isn't recycled**. Why? Because manual sorting is:
-- ❌ **Slow** - Takes hours to sort large batches
-- ❌ **Expensive** - Requires trained personnel
-- ❌ **Error-prone** - One wrong item contaminates entire bins
-- ❌ **Inefficient** - Sends recyclable materials to landfills
+</div>
 
-## 💡 Our Solution
+---
 
-**Litterly** is the "Data Preparation" for the planet. We use **AI-powered instant classification** to ensure every piece of waste is perfectly sorted, enabling efficient recycling and a healthier environment.
+## 1. Project Overview
+Manual waste sorting is slow, costly, and error‑prone—leading to recyclable material ending up in landfills. Litterly acts like a “data preparation layer for the planet,” transforming raw, unstructured waste inputs (photos / descriptions) into structured, actionable classifications in seconds.
 
-### 🎯 Key Features
+### Core Value
+Better sorting → higher recycling rates → reduced contamination → measurable sustainability impact.
 
-- **📸 Instant Camera Classification** - 2-second waste identification
-- **🧠 AI-Powered Accuracy** - 95%+ precision with YOLOv8
-- **📊 Real-time Analytics** - Waste composition insights
-- **📱 Cross-platform** - Works on phones, tablets, and PCs
-- **🌱 Environmental Impact** - Track your contribution to sustainability
+### Key Capabilities
+- Image segmentation (YOLOv8) with bounding boxes & masks
+- Text description fallback classification
+- Mobile‑friendly camera capture (PWA‑ready)
+- Local (browser) storage of history—no backend DB needed
+- API-first design for integrations
 
-## 🚀 Technology Stack
+## 2. Architecture
+```
+User (Web/Mobile Browser)
+	 └── Next.js Frontend (camera, upload, history UI)
+					└── REST Calls → FastAPI Backend (CORS enabled)
+										 └── YOLOv8 Segmentation Model (yolov8m-seg.pt)
+													 └── Torch / OpenCV / Pillow
+```
+State (predictions/history) persists client-side (IndexedDB/localStorage) keeping backend stateless and simple to deploy.
 
-### Frontend
-- **Next.js 14** - Modern React framework
-- **TypeScript** - Type-safe development
-- **Tailwind CSS** - Beautiful, responsive design
-- **Lucide Icons** - Consistent iconography
+## 3. Features
+- 📸 Real‑time image classification (upload or live capture)
+- 🧠 Text-based keyword inference when no image
+- 🟢 Health & docs endpoints (`/health`, `/docs`)
+- 📦 Structured JSON output (classes, confidence, bounding boxes)
+- 🔐 Zero server-side user data retention
+- 🌐 Cross‑origin ready for multiple deployment domains
 
-### Backend
-- **FastAPI** - High-performance Python API
-- **YOLOv8** - State-of-the-art object detection
-- **OpenCV** - Image processing and analysis
-- **Uvicorn** - Lightning-fast ASGI server
+## 4. Tech Stack
+| Layer | Tools / Libraries |
+|-------|-------------------|
+| Frontend | Next.js 14, React 18, TypeScript, Tailwind CSS, Radix UI, Lucide Icons, Zod, React Hook Form |
+| Backend | FastAPI, Uvicorn, Gunicorn (prod), Pydantic, python-multipart |
+| ML / Vision | Ultralytics YOLOv8 Segmentation, Torch, Torchvision, OpenCV, Pillow, NumPy |
+| Tooling | Node.js, pip / virtualenv, curl |
 
-### AI/ML
-- **YOLOv8 Segmentation** - Pixel-perfect waste classification
-- **Real-time Processing** - Instant results
-- **Continuous Learning** - Improves accuracy over time
-
-## 🎬 Demo Video Script
-
-### Opening Hook (0:00-0:15)
-> "Imagine a world where every piece of waste is perfectly sorted, where recycling becomes effortless, and where AI protects our planet. Welcome to Litterly - the AI-powered waste classification revolution."
-
-### Problem Statement (0:15-0:30)
-> "Today, 91% of plastic waste isn't recycled. Why? Because manual sorting is slow, expensive, and error-prone. One wrong item contaminates an entire bin, sending everything to landfills. Our solution? AI-powered instant waste classification with 95%+ accuracy."
-
-### Live Demo (0:30-1:45)
-1. **Camera Demo** - Take photo, get instant classification
-2. **Dashboard** - Real-time statistics and tracking
-3. **Analytics** - Waste composition insights
-4. **Mobile Experience** - Seamless cross-platform functionality
-
-### Impact & Innovation (1:45-2:15)
-> "What makes Litterly revolutionary? We're not just another AI app. We're the 'Data Preparation' for the planet. Our YOLOv8-powered system learns continuously, improving accuracy with every classification."
-
-### Technical Excellence (2:15-2:45)
-> "Built with cutting-edge technology: FastAPI backend, Next.js frontend, YOLOv8 segmentation model, real-time camera integration, scalable architecture ready for enterprise deployment."
-
-### Call to Action (2:45-3:00)
-> "Litterly represents the future of waste management. We're not just solving a problem - we're creating a movement towards a zero-waste world. Join us in revolutionizing how we think about waste."
-
-## 🛠️ Installation & Setup
-
-### Prerequisites
-- Node.js 18+ 
-- Python 3.8+
-- Git
-
-### Frontend Setup
-```bash
-# Clone the repository
-git clone https://github.com/heyitsprashant/litterly.git
-cd litterly
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+## 5. Repository Structure
+```
+root/                 # Next.js frontend
+	app/, components/, lib/, ...
+	package.json
+gurkha-hack/          # FastAPI backend (+ model file)
+	main.py, start_server.py, requirements.txt, yolov8m-seg.pt
+	env.example
 ```
 
-### Backend Setup
-```bash
-# Navigate to backend
+## 6. Environment Variables
+Copy `gurkha-hack/env.example` to `.env` (backend) and `.env.local` (frontend if needed):
+```
+NEXT_PUBLIC_API_URL=https://5c7125da1743.ngrok-free.app
+PORT=8000
+MODEL_PATH=yolov8m-seg.pt
+ENVIRONMENT=development
+```
+
+## 7. Quick Start
+### Prerequisites
+Node.js 18+, Python 3.8+, Git.
+
+### Backend (FastAPI)
+```powershell
 cd gurkha-hack
-
-# Install Python dependencies
+python -m venv .venv ; .\.venv\Scripts\Activate
+pip install --upgrade pip
 pip install -r requirements.txt
-
-# Start FastAPI server
 python start_server.py
 ```
+Server: https://5c7125da1743.ngrok-free.app  |  Docs: https://5c7125da1743.ngrok-free.app/docs
 
-## 🌟 Key Innovations
+### Frontend (Next.js)
+```powershell
+cd .
+npm install
+npm run dev
+```
+App: http://localhost:3000 (ensure `NEXT_PUBLIC_API_URL` points to backend).
 
-### 1. **AI-First Approach**
-- YOLOv8 segmentation for pixel-perfect classification
-- Real-time processing with 2-second response time
-- Continuous learning and accuracy improvement
+## 8. API Endpoints
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/` | Basic info / model status |
+| GET | `/health` | Health + endpoint list |
+| POST | `/predict` | Multipart (image optional) + text form |
+| POST | `/predict/image` | Image-only upload |
+| POST | `/predict/text` | JSON `{ "text": "..." }` |
+| GET | `/docs` | Swagger UI |
 
-### 2. **Environmental Impact**
-- 40% potential cost reduction in waste management
-- Zero-waste vision through perfect sorting
-- Data-driven sustainability insights
+### Example (Text)
+```bash
+curl -X POST https://5c7125da1743.ngrok-free.app/predict/text \
+	-H "Content-Type: application/json" \
+	-d '{"text":"plastic bottle"}'
+```
 
-### 3. **Accessibility**
-- Works on any device (mobile, tablet, desktop)
-- Intuitive camera interface
-- Multi-language support ready
+### Example (Image)
+```bash
+curl -X POST https://5c7125da1743.ngrok-free.app/predict/image \
+	-F "image=@example.jpg"
+```
 
-### 4. **Scalability**
-- Enterprise-ready architecture
-- API-first design for integrations
-- Cloud-native deployment
+## 9. Sample Response
+```json
+{
+	"success": true,
+	"predictions": [
+		{"id":1,"class_name":"plastic","class_id":0,"confidence":0.95,
+		 "bbox":{"x1":100.5,"y1":150.2,"x2":300.8,"y2":400.1}}
+	],
+	"message": "Found 1 waste objects",
+	"processing_time": 0.234
+}
+```
 
-## 📊 Performance Metrics
+## 10. Model & Performance
+- Default model: `yolov8m-seg.pt` (balanced speed/accuracy)
+- Warmup: First inference slower (model load into memory)
+- Optimize: Downscale very large images client-side for faster turnaround.
 
-- **Accuracy**: 95%+ waste classification precision
-- **Speed**: 2-second processing time
-- **Efficiency**: 40% cost reduction potential
-- **Scalability**: Handles 1000+ classifications/hour
-- **Reliability**: 99.9% uptime
+## 11. Deployment Notes
+- Backend: Railway / Render / DigitalOcean / Docker (ensure model file included)
+- Frontend: Vercel / Netlify (set `NEXT_PUBLIC_API_URL`)
+- Add custom domains to CORS list in `main.py`.
 
-## 🎯 Use Cases
+## 12. Troubleshooting
+| Issue | Cause | Fix |
+|-------|-------|-----|
+| Model not loading | Missing file / Torch mismatch | Confirm `yolov8m-seg.pt`, reinstall deps |
+| CORS blocked | Origin not allowed | Update `allow_origins` in `main.py` |
+| Slow inference | Large image / cold start | Resize image; warm model with test request |
+| 415 / 400 on upload | Wrong form key | Use `image` field in multipart form |
 
-### **Individual Users**
-- Home waste sorting
-- Educational purposes
-- Environmental awareness
+## 13. Dependencies (Highlights)
+Python: ultralytics, torch, torchvision, fastapi, uvicorn[standard], opencv-python, Pillow, numpy, pydantic, python-multipart.
+JS: next, react, tailwindcss, radix UI components, zod, react-hook-form, lucide-react.
 
-### **Businesses**
-- Office waste management
-- Restaurant waste sorting
-- Retail waste optimization
+## 14. Roadmap
+- Short term: Advanced analytics, multilingual labels, API key auth.
+- Mid term: Mobile app wrapper, enterprise dashboards, batch ingestion.
+- Long term: IoT bin integration, continual training pipeline, sustainability scoring API.
 
-### **Municipalities**
-- City-wide waste management
-- Recycling center optimization
-- Public education campaigns
+## 15. Team Members & Roles
+| Name | Role | Responsibilities |
+|------|------|------------------|
+| (Add Name) | ML Engineer | Model tuning, dataset curation |
+| (Add Name) | Backend Engineer | API, infra, deployment |
+| (Add Name) | Frontend Engineer | UI/UX, camera, performance |
+| (Add Name) | Product / Ops | Roadmap, partner outreach |
 
-### **Enterprises**
-- Large-scale waste processing
-- Supply chain optimization
-- Sustainability reporting
+## 16. Contributing
+1. Fork repo
+2. Create feature branch: `feat/<short-desc>`
+3. Commit with conventional messages
+4. Open PR with context & screenshots (if UI)
 
-## 🌱 Environmental Impact
+## 17. License
+MIT – see `LICENSE` (add if missing).
 
-Every classification contributes to:
-- **Reduced landfill waste**
-- **Increased recycling rates**
-- **Lower carbon footprint**
-- **Resource conservation**
-- **Sustainable future**
-
-## 🚀 Future Roadmap
-
-### Phase 1 (Current)
-- ✅ Core waste classification
-- ✅ Camera integration
-- ✅ Basic analytics
-
-### Phase 2 (Next 3 months)
-- 🔄 Multi-language support
-- 🔄 Advanced analytics dashboard
-- 🔄 API integrations
-
-### Phase 3 (Next 6 months)
-- 🔄 Enterprise features
-- 🔄 Mobile apps
-- 🔄 IoT device integration
-
-### Phase 4 (Next 12 months)
-- 🔄 Global deployment
-- 🔄 Advanced AI models
-- 🔄 Blockchain integration
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
-
-### Development Setup
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **YOLOv8** by Ultralytics for the segmentation model
-- **FastAPI** team for the high-performance backend framework
-- **Next.js** team for the React framework
-- **Open Source Community** for inspiration and support
-
-## 📞 Contact
-
-- **GitHub**: [@heyitsprashant](https://github.com/heyitsprashant)
-- **Project**: [Litterly Repository](https://github.com/heyitsprashant/litterly)
-- **Email**: [Your Email]
+## 18. Acknowledgments
+Ultralytics (YOLOv8), FastAPI community, Next.js & Vercel, Open source maintainers.
 
 ---
+Made with purpose for a cleaner, data-driven planet. *Every sorted item counts.*
 
-## 🌟 Why Litterly Will Win the Hackathon
 
-### **Innovation Score: 10/10**
-- First AI-powered waste classification app
-- YOLOv8 segmentation for pixel-perfect accuracy
-- Real-time camera processing
 
-### **Technical Excellence: 10/10**
-- Modern tech stack (Next.js + FastAPI)
-- Scalable architecture
-- Production-ready code
-
-### **Social Impact: 10/10**
-- Addresses global waste crisis
-- Environmental sustainability
-- Zero-waste vision
-
-### **Business Potential: 10/10**
-- 40% cost reduction
-- Enterprise scalability
-- Global market opportunity
-
-### **User Experience: 10/10**
-- Intuitive camera interface
-- Cross-platform compatibility
-- Beautiful, responsive design
-
-**Total Score: 50/50** 🏆
-
----
-
-**Made with ❤️ for a sustainable future**
-
-*"Every sorted item counts, every action matters."*
